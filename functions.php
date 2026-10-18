@@ -41,6 +41,11 @@ require_once get_stylesheet_directory() . '/includes/setup/include-php.php';
 require_once get_stylesheet_directory() . '/includes/setup/components-loader.php';
 
 // ----------------------------------------------------------------------------------
+// Tweaks to the parent theme (e.g. hide the "Install Elementor" banner)
+// ----------------------------------------------------------------------------------
+require_once get_stylesheet_directory() . '/includes/setup/parent-theme-tweaks.php';
+
+// ----------------------------------------------------------------------------------
 // Development tools (e.g. CSS live reload)
 // ----------------------------------------------------------------------------------
 require_once get_stylesheet_directory() . '/includes/setup/dev-tools.php';

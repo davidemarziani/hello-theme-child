@@ -23,6 +23,10 @@ Components are self-contained units with their own PHP, CSS and JS, stored in `c
 - Per-component options: `css_deps`, `js_deps` and `in_footer` (default `true`).
 - A missing component PHP file does not break the site; it is written to the theme log instead.
 
+### Parent theme tweaks
+
+- **No "Install Elementor" banner** ([includes/setup/parent-theme-tweaks.php](includes/setup/parent-theme-tweaks.php)): Hello Elementor keeps asking to install Elementor on almost every admin screen, and the dismissal is saved per user. The child theme reports that notice as already dismissed for every user, without writing to the database, so you can use Hello without Elementor.
+
 ### Development tools
 
 - **CSS live reload** ([includes/setup/dev-tools.php](includes/setup/dev-tools.php)): scans the theme recursively for `.css` files, polls them every 500 ms and hot-swaps any stylesheet that changed, with no page reload.
@@ -93,7 +97,7 @@ hello-theme-child/
 ├── helpers/            # debug.php, utility.php
 ├── includes/
 │   ├── pages/          # Page-specific PHP (10-homepage.php)
-│   └── setup/          # enqueue-assets, include-php, components-loader, dev-tools
+│   └── setup/          # enqueue-assets, include-php, components-loader, parent-theme-tweaks, dev-tools
 ├── functions.php       # Main entry point
 ├── style.css           # Theme header + child stylesheet
 └── screenshot.png
