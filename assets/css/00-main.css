@@ -3,60 +3,61 @@
 */
 
 /***************************************
-*                COLORI                *    
+*            DESIGN TOKENS             *
 ***************************************/
-/*
+:root {
+    /* Width of the desktop frame in the design (px, unitless). 1rem = 20px at this width. */
+    --design-width: 1920;
 
-//COLORE1
-var(--e-global-color-): #000000;
+    /* Colors: replace with the project palette.
+       In Elementor mode map them to the global colors, e.g. var(--e-global-color-primary). */
+    /* --color-primary: #000000; */
+    /* --color-secondary: #000000; */
+    /* --color-text: #000000; */
+    /* --color-background: #ffffff; */
 
-//COLORE2
-var(--e-global-color-): #000000;
+    /* Fonts */
+    /* --font-heading: "Font Name", sans-serif; */
+    /* --font-body: "Font Name", sans-serif; */
+}
 
-//COLORE3
-var(--e-global-color-): #000000;
+/***************************************
+*        ROOT FONT SIZE (rem)          *
+***************************************/
+/* Tablet and mobile (up to 1024px): fixed root, 1rem = 20px */
+html {
+    font-size: 20px;
+}
 
-//COLORE4
-var(--e-global-color-): #000000;
+/* Desktop (from 1025px): the root scales with the viewport, 1rem = 20px at --design-width */
+@media screen and (min-width: 1025px) {
+    html {
+        font-size: calc(100vw * 20 / var(--design-width));
+    }
+}
 
-//COLORE5
-var(--e-global-color-): #000000;
+/* Text sizes up to 20px in the design get a floor so they stay readable on small laptops,
+   e.g. a 16px text: font-size: max(0.8rem, 15px); */
 
-*/
-
+/***************************************
+*               GENERAL                *
+***************************************/
 body.home,
 html:has(body.home) {
     overflow-x: hidden;
 }
 
-/*Remove page title*/
-h1.entry-title {
-    display: none;
-}
-
-/*html font-size for rem*/
-@media screen and (min-width: 767px) {
-    html {
-        font-size: 1.04166667vw;
-    }
-}
-
-@media screen and (max-width: 767px) {
-    html {
-        font-size: 20px;
-    }
-}
-
-/*Remove margin bottom in every last p in text editor widget of elementor*/
-.elementor-widget-text-editor .elementor-widget-container>p:last-child {
-    margin-bottom: 0 !important;
-}
-
-/*Disable lightblue highlight on click*/
+/* Disable the light blue highlight on tap (mobile) */
 * {
     -webkit-tap-highlight-color: transparent;
 }
 
-:focus {
-    outline: none !important;
+/* Hide the focus outline on mouse click, keep it for keyboard navigation */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }

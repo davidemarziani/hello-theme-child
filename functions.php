@@ -13,13 +13,15 @@ define('HELLO_THEME_CHILD_VERSION', wp_get_theme(get_stylesheet())->get('Version
  */
 function htc_scripts_styles()
 {
+    // Depend on the parent theme.css only when it is loaded: if it is disabled
+    // (Hello settings or the hello_elementor_enqueue_theme_style filter),
+    // a missing dependency would silently drop the child stylesheet too.
+    $deps = wp_style_is('hello-elementor-theme-style', 'enqueued') ? ['hello-elementor-theme-style'] : [];
 
     wp_enqueue_style(
         'htc-child-style',
         get_stylesheet_directory_uri() . '/style.css',
-        [
-            'hello-elementor-theme-style',
-        ],
+        $deps,
         HELLO_THEME_CHILD_VERSION
     );
 }

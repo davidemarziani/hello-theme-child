@@ -39,6 +39,12 @@ function htc_enqueue_additional_styles_scripts()
             'deps' => [] // Dependencies (if any)
         ],
         [
+            'handle' => '01-elementor',
+            'path' => '/assets/css/01-elementor.css',
+            'deps' => ['htc-00-main'],
+            'enabled' => did_action('elementor/loaded') > 0 // Load only when Elementor is active
+        ],
+        [
             'handle' => '10-homepage',
             'path' => '/assets/css/10-homepage.css',
             'deps' => []
@@ -57,6 +63,11 @@ function htc_enqueue_additional_styles_scripts()
     ];
 
     foreach ($styles as $style) {
+        // Skip styles explicitly disabled (e.g. Elementor-only CSS when Elementor is not active)
+        if (isset($style['enabled']) && !$style['enabled']) {
+            continue;
+        }
+
         $handle = 'htc-' . $style['handle'];
         $path = get_stylesheet_directory_uri() . $style['path'];
         $deps = isset($style['deps']) ? $style['deps'] : [];

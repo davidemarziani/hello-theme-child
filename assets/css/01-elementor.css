@@ -1,0 +1,14 @@
+/****************************************
+* HTC - Elementor CSS
+* Loaded only when Elementor is active (see includes/setup/enqueue-assets.php).
+*/
+
+/* Remove the page title: pages are laid out with Elementor */
+h1.entry-title {
+    display: none;
+}
+
+/* Remove the bottom margin from the last paragraph of the Text Editor widget */
+.elementor-widget-text-editor .elementor-widget-container>p:last-child {
+    margin-bottom: 0 !important;
+}

@@ -6,8 +6,8 @@ Hello Theme Child is a child theme for [Hello Elementor](https://wordpress.org/t
 
 ### Asset management
 
-- **Child stylesheet**: `style.css` is enqueued after the parent theme's `hello-elementor-theme-style`, versioned with the theme version declared in its header.
-- **Declarative CSS/JS registration**: styles and scripts are listed in arrays in [includes/setup/enqueue-assets.php](includes/setup/enqueue-assets.php). Each entry defines a handle, path, dependencies and (for scripts) whether to load in the footer. Handles are automatically prefixed with `htc-`.
+- **Child stylesheet**: `style.css` is enqueued after the parent theme's `hello-elementor-theme-style` (only depends on it when that stylesheet is loaded, so disabling Hello's theme style does not drop the child stylesheet), versioned with the theme version declared in its header.
+- **Declarative CSS/JS registration**: styles and scripts are listed in arrays in [includes/setup/enqueue-assets.php](includes/setup/enqueue-assets.php). Each entry defines a handle, path, dependencies and (for scripts) whether to load in the footer. Handles are automatically prefixed with `htc-`. A style with `'enabled' => false` is skipped (used to load `01-elementor.css` only when Elementor is active).
 - **External libraries**: a dedicated `$externals` array in the same file lets you load third-party scripts from a CDN, with the same handle/URL/dependency/footer options.
 - **Automatic cache busting**: when `WP_DEBUG` is on, every asset is versioned with the current timestamp so changes are never served from cache.
 - **Numbered file convention**: files are named with a numeric prefix (`00-main`, `10-homepage`) to keep load order explicit and predictable.
@@ -52,16 +52,20 @@ Defined in [helpers/](helpers/) and loaded by [includes/setup/include-php.php](i
 
 Provided by [assets/css/00-main.css](assets/css/00-main.css):
 
-- **Fluid `rem` scaling**: above 767px the root font size is `1.04166667vw` (1rem = 20px on a 1920px viewport); on mobile it is fixed at `20px`. Sizes expressed in `rem` scale with the viewport.
-- **Hidden page title**: `h1.entry-title` is hidden, as pages are usually laid out with Elementor.
+- **Design tokens**: a `:root` block for the project's colors and fonts (in Elementor mode, map them to `--e-global-color-*`).
+- **Fluid `rem` scaling**: set `--design-width` to the width of the desktop frame in the design (default `1920`). From 1025px up the root font size is `calc(100vw * 20 / var(--design-width))`, so 1rem = 20px at the design width and sizes in `rem` scale with the viewport. Up to 1024px (tablet and mobile) it is fixed at `20px`.
+- **Readable small text**: text sizes up to 20px in the design get a floor, e.g. `font-size: max(0.8rem, 15px)` for a 16px text, so they stay readable on small laptops.
 - **Homepage horizontal overflow** is prevented on `body.home`.
+- **Cleaner interactions**: disables the tap highlight on mobile and hides the focus outline on mouse click, while keeping a visible outline for keyboard navigation (`:focus-visible`).
+
+Provided by [assets/css/01-elementor.css](assets/css/01-elementor.css), loaded **only when Elementor is active**:
+
+- **Hidden page title**: `h1.entry-title` is hidden, as pages are laid out with Elementor.
 - **Elementor Text Editor widget**: removes the bottom margin from the last paragraph.
-- **Cleaner interactions**: disables the tap highlight on mobile and the focus outline.
-- A commented template to document the site's global color variables (`--e-global-color-*`).
 
 ### Global JS
 
-Provided by [assets/js/00-main.js](assets/js/00-main.js):
+Provided by [assets/js/00-main.js](assets/js/00-main.js), in vanilla JS (no jQuery dependency):
 
 - **Automatic current year**: any element with the class `current-year-footer` is filled with the current year, useful for footer copyright text.
 - A commented snippet to remove the `#` from the URL after clicking a "scroll down" button (`.htc-scroll-down-button`).
@@ -87,7 +91,7 @@ Provided by [assets/js/00-main.js](assets/js/00-main.js):
 ```
 hello-theme-child/
 ├── assets/
-│   ├── css/            # Global styles (00-main.css, 10-homepage.css)
+│   ├── css/            # Global styles (00-main.css, 01-elementor.css, 10-homepage.css)
 │   └── js/             # Global scripts (00-main.js)
 ├── components/         # Reusable components (create it when you add the first one)
 │   └── <name>/
